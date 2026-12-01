@@ -41,6 +41,8 @@ data:
       service: http://immich-server.immich.svc.cluster.local:2283
     - hostname: notes.nullservers.com
       service: http://joplin.joplin.svc.cluster.local:22300
+    - hostname: pm.nullservers.com
+      service: http://vaultwarden.vaultwarden.svc.cluster.local:80
     - hostname: blog.nullservers.com
       service: http://grav.grav.svc.cluster.local:80
     - hostname: api.tibiary.app

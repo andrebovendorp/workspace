@@ -39,6 +39,8 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: joplin
         - matchLabels:
+            io.kubernetes.pod.namespace: vaultwarden
+        - matchLabels:
             io.kubernetes.pod.namespace: tibiary
         - matchLabels:
             io.kubernetes.pod.namespace: victoria-metrics
