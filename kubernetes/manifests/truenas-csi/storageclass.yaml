@@ -1,7 +1,7 @@
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: truenas-nfs
+  name: truenas-nvme
   annotations:
     storageclass.kubernetes.io/is-default-class: "true"
 provisioner: csi.truenas.io
@@ -10,6 +10,62 @@ parameters:
   pool: "NVME"
   compression: "lz4"
   sync: "standard"
+  datasetPath: "k8s"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
 reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: truenas-nvme-retain
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: csi.truenas.io
+parameters:
+  protocol: "nfs"
+  pool: "NVME"
+  compression: "lz4"
+  sync: "standard"
+  datasetPath: "k8s/retain"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: truenas-spinning
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: csi.truenas.io
+parameters:
+  protocol: "nfs"
+  pool: "media"
+  compression: "lz4"
+  sync: "standard"
+  datasetPath: "k8s/"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: truenas-spinning-retain
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: csi.truenas.io
+parameters:
+  protocol: "nfs"
+  pool: "media"
+  compression: "lz4"
+  sync: "standard"
+  datasetPath: "k8s/retain"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+allowVolumeExpansion: true
+reclaimPolicy: Retain
 volumeBindingMode: Immediate
