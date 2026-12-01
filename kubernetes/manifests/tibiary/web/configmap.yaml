@@ -4,3 +4,4 @@ metadata:
   name: tibiary-web-config
 data:
   API_BASE_URL: "https://api.tibiary.app/api/v1"
+  BOSS_APPEARANCE_SOURCE: mongodb
