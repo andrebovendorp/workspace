@@ -145,7 +145,7 @@ spec:
               mountPath: /tmp
               subPath: tmp-dir
         - name: metrics
-          image: bitnami/redis-exporter@sha256:fa77ec470eb1dde7e99ca06f620ccdee8416324fec08269469ed7f5f9218ea64
+          image: bitnami/redis-exporter@sha256:2c5661444346ad94ee7224414aca3caa211ac7ac394f0def576fc0806a5d3c58
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false
