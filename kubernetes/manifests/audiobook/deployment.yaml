@@ -55,12 +55,12 @@ spec:
             - name: audiobook-media-nas
               mountPath: /audiobooks
       volumes:
-        - name: audiobook-config-nfs
+        - name: audiobook-config
           persistentVolumeClaim:
-            claimName: audiobook-config-nfs
-        - name: audiobook-data-nfs
+            claimName: audiobook-config
+        - name: audiobook-data
           persistentVolumeClaim:
-            claimName: audiobook-data-nfs
+            claimName: audiobook-data
         - name: audiobook-media-nas
           persistentVolumeClaim:
             claimName: audiobook-media-nas

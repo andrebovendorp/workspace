@@ -4,59 +4,20 @@ metadata:
   name: audiobook-data-nfs
 spec:
   accessModes:
-  - ReadWriteMany
-  volumeName: audiobook-data-nfs-pv
+    - ReadWriteMany
   resources:
     requests:
       storage: 10Gi
-  storageClassName: nfs-retain
---- 
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: audiobook-data-nfs-pv
-spec:
-  capacity:
-    storage: 10Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Delete
-  storageClassName: nfs-retain
-  csi:
-    driver: nfs.csi.k8s.io
-    volumeHandle: audiobook-data-nfs
-    volumeAttributes:
-      server: nfs.nullservers.com
-      share: /data/kubernetes-retain/audiobook-data
+  storageClassName: truenas-nvme-retain
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: audiobook-config-nfs
+  name: audiobook-config
 spec:
   accessModes:
-  - ReadWriteMany
-  volumeName: audiobook-config-nfs-pv
+    - ReadWriteMany
   resources:
     requests:
       storage: 1Gi
-  storageClassName: nfs-retain
---- 
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: audiobook-config-nfs-pv
-spec:
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: nfs-retain
-  csi:
-    driver: nfs.csi.k8s.io
-    volumeHandle: pv-authentik-config-nfs
-    volumeAttributes:
-      server: nfs.nullservers.com
-      share: /data/kubernetes-retain/audiobook-config
----
+  storageClassName: truenas-nvme
