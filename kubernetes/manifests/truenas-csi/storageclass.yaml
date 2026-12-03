@@ -11,7 +11,7 @@ parameters:
   compression: "lz4"
   sync: "standard"
   datasetPath: "k8s"
-  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.111,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
@@ -29,7 +29,7 @@ parameters:
   compression: "lz4"
   sync: "standard"
   datasetPath: "k8s/retain"
-  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.111,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
@@ -47,7 +47,7 @@ parameters:
   compression: "lz4"
   sync: "standard"
   datasetPath: "k8s/"
-  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.111,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
@@ -65,7 +65,7 @@ parameters:
   compression: "lz4"
   sync: "standard"
   datasetPath: "k8s/retain"
-  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.115,192.168.20.162"
+  nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.111,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
