@@ -40,9 +40,9 @@ spec:
               memory: 1Gi
               cpu: 500m
           volumeMounts:
-            - name: audiobook-config-nfs
+            - name: audiobook-config
               mountPath: /config
-            - name: audiobook-data-nfs
+            - name: audiobook-data
               mountPath: /metadata/items
             - name: audiobook-logs
               mountPath: /metadata/logs
