@@ -23,4 +23,4 @@ images:
   - name: ghcr.io/immich-app/immich-server
     newTag: v3.4.2
   - name: ghcr.io/immich-app/immich-machine-learning
-    newTag: v3.4.2-openvino
+    newTag: v3.4.2
