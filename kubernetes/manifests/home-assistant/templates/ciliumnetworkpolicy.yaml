@@ -2,7 +2,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: default
-  namespace: {{ .Release.Namespace }}
+  namespace: home-assistant
 spec:
   endpointSelector: {}
   ingress:
@@ -28,9 +28,9 @@ spec:
               protocol: UDP
           rules:
             dns:
-              - matchPattern: "*"        
+              - matchPattern: "*"
     - toFQDNs:
-        - matchPattern: '*.roborock.com'
+        - matchPattern: "*.roborock.com"
         - matchName: api.github.com
         - matchName: github.com
         - matchName: raw.githubusercontent.com
@@ -42,6 +42,8 @@ spec:
         - matchPattern: "*.open-meteo.com"
         - matchPattern: "*.*.radio-browser.info"
         - matchPattern: "*.googleapis.com"
+        - matchName: "apigw.iotbing.com"
+        - matchName: "vector.openstreetmap.org"
     - toCIDRSet:
         - cidr: "192.168.50.240/32" # DNS
         - cidr: "192.168.200.0/24" # IOT network

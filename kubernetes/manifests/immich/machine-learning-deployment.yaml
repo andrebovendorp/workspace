@@ -24,8 +24,6 @@ spec:
         app.kubernetes.io/name: machine-learning
         app.kubernetes.io/instance: immich
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: slave01
       serviceAccountName: default
       automountServiceAccountToken: true
       dnsPolicy: ClusterFirst

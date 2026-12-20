@@ -21,8 +21,6 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
-      nodeSelector:
-        kubernetes.io/hostname: slave01
       containers:
         - name: audiobook-container
           image: ghcr.io/advplyr/audiobookshelf:2.38.0
