@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: audiobook-data-nfs
+  name: audiobook-data
 spec:
   accessModes:
     - ReadWriteMany
