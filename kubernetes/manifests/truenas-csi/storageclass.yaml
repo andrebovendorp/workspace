@@ -49,7 +49,7 @@ parameters:
   datasetPath: "k8s/"
   nfs.hosts: "192.168.50.100,192.168.50.110,192.168.50.111,192.168.50.115,192.168.20.162"
 allowVolumeExpansion: true
-reclaimPolicy: Retain
+reclaimPolicy: Delete
 volumeBindingMode: Immediate
 ---
 apiVersion: storage.k8s.io/v1
