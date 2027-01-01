@@ -7,13 +7,13 @@ remains `2026.12.3`, as rendered by chart `0.3.98`.
 The single-replica StatefulSet retains the existing workload name and service.
 Both the application and configuration init container
 mount `home-assistant-data-truenas` at `/config`. This is a 10Gi RWO claim on
-`truenas-nvme-retain`; the old NFS claim is not mounted.
+`truenas-nvme-retain`; no NFS claim is mounted or declared.
 
-The original NFS `volumeClaimTemplates` and selector are preserved so the
-existing StatefulSet can be updated in place. The unused template keeps the old
-claim available for rollback; do not remove it from an existing StatefulSet.
-Kustomize labels apply to resource metadata only, not selectors or claim
-templates, because those fields are immutable.
+The original selector is preserved. The legacy NFS `volumeClaimTemplates` have
+been removed so the StatefulSet cannot recreate the retired PVC. Removing an
+immutable claim template requires replacing the StatefulSet object once; orphan
+its pod rather than deleting it. Kustomize labels apply to resource metadata only,
+not selectors or templates.
 
 The generated ConfigMaps seed missing configuration files only. Existing copied
 configuration, including reverse-proxy settings, is not overwritten. ConfigMap
@@ -48,9 +48,18 @@ the new revision:
    application-consistent copy into the new TrueNAS dataset, including hidden
    files, ownership and the SQLite database if used. Confirm the PVC is Bound and
    the copied configuration is present.
-3. Validate and apply the manifests in place. Use the same server-side field
-   manager as Flux for the manual handoff. Overriding field conflicts is
-   intentional here, only after Helm has been suspended:
+3. If the live StatefulSet still has the legacy `volumeClaimTemplates`, replace
+   its controller object once, leaving the pod intact:
+
+   ```bash
+   kubectl delete sts home-assistant -n home-assistant \
+     --cascade=orphan --wait=true
+   ```
+
+   Immediately apply the new manifests to recreate the StatefulSet and adopt
+   its orphaned pod. Use the same server-side field manager as Flux for the
+   manual handoff. Overriding field conflicts is intentional here, only after
+   Helm has been suspended:
 
    ```bash
    kubectl apply --server-side --dry-run=server \
@@ -62,8 +71,8 @@ the new revision:
    kubectl rollout status sts/home-assistant -n home-assistant --timeout=240s
    ```
 
-   This starts one pod using TrueNAS without deleting the StatefulSet or either
-   claim. Leave the old NFS data and retained PV/PVC available for rollback.
+   This runs one pod using TrueNAS. The one-time controller replacement does not
+   delete either claim or its data.
 4. Merge the repository changes. Refresh the Git source while the parent is
    still suspended and confirm its artifact includes the merged commit before
    resuming the parent. The parent Flux Kustomization creates the new
@@ -83,6 +92,22 @@ the new revision:
 5. Check that the StatefulSet is ready,
    and verify integrations, Zigbee, Bluetooth, history and reverse-proxy access.
    Test the independent TrueNAS backup/restore before removing old storage.
+
+## Retiring the old Home Assistant storage
+
+After verifying that the ready pod mounts TrueNAS at `/config` and no pod uses
+the old claim, remove only these Kubernetes objects:
+
+```bash
+kubectl delete pvc home-assistant-home-assistant-0 -n home-assistant
+kubectl delete pv pv-home-assistant-data-nfs
+```
+
+First ensure the legacy claim template is absent from both Git and the live
+StatefulSet, as described above. Otherwise its controller can recreate the PVC.
+The old PV uses `Retain`: deleting its Kubernetes object does not erase
+`/data/kubernetes-retain/homeassistant-data` on the NFS server. Any later
+filesystem cleanup is a separate operation.
 
 ## Local validation
 

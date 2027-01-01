@@ -99,16 +99,3 @@ spec:
           hostPath:
             path: /dev/ttyACM0
             type: CharDevice
-  # Preserve the immutable legacy template; /config uses the separate TrueNAS claim.
-  volumeClaimTemplates:
-    - metadata:
-        name: home-assistant
-      spec:
-        accessModes:
-          - ReadWriteOnce
-        volumeMode: Filesystem
-        volumeName: pv-home-assistant-data-nfs
-        resources:
-          requests:
-            storage: 5Gi
-        storageClassName: nfs-retain
