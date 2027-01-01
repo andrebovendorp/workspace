@@ -9,7 +9,7 @@ resources:
   - http-route.yaml
   - machine-learning-deployment.yaml
   - machine-learning-service.yaml
-  - pvc-nfs.yaml
+  - pvc-truenas.yaml
   - referencegrant.yaml
   - server-deployment.yaml
   - server-service.yaml

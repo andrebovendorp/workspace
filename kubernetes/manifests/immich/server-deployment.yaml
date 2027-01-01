@@ -105,4 +105,4 @@ spec:
       volumes:
         - name: library
           persistentVolumeClaim:
-            claimName: immich-data-nfs
+            claimName: immich-data-truenas
