@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: home-assistant
+  namespace: home-assistant
+spec:
+  serviceName: home-assistant
+  revisionHistoryLimit: 3
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: home-assistant
+      app.kubernetes.io/instance: home-assistant
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: home-assistant
+        app.kubernetes.io/instance: home-assistant
+    spec:
+      serviceAccountName: home-assistant
+      nodeSelector:
+        kubernetes.io/hostname: slave01
+      containers:
+        - name: home-assistant
+          image: ghcr.io/home-assistant/home-assistant:2026.12.3
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: true
+          env:
+            - name: TZ
+              value: Europe/Stockholm
+          ports:
+            - name: http
+              containerPort: 8123
+              protocol: TCP
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 2
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 1
+              memory: 1218Mi
+            requests:
+              cpu: 12m
+              memory: 675Mi
+          volumeMounts:
+            - mountPath: /config
+              name: config-truenas
+            - mountPath: /dev/ttyACM0
+              name: zigbee-usb
+            - mountPath: /run/dbus/system_bus_socket
+              name: bluetooth
+      initContainers:
+        - name: setup-config
+          image: mikefarah/yq:4
+          securityContext:
+            runAsUser: 0
+          command:
+            - /bin/sh
+            - /mnt/init/init.sh
+          volumeMounts:
+            - name: init-volume
+              mountPath: /mnt/init/init.sh
+              subPath: init.sh
+            - name: config-volume
+              mountPath: /config-templates
+            - name: config-truenas
+              mountPath: /config
+      volumes:
+        - name: init-volume
+          configMap:
+            name: init-script
+        - name: config-volume
+          configMap:
+            name: hass-configuration
+        - name: config-truenas
+          persistentVolumeClaim:
+            claimName: home-assistant-data-truenas
+        - name: bluetooth
+          hostPath:
+            path: /run/dbus/system_bus_socket
+            type: Socket
+        - name: zigbee-usb
+          hostPath:
+            path: /dev/ttyACM0
+            type: CharDevice
+  # Preserve the immutable legacy template; /config uses the separate TrueNAS claim.
+  volumeClaimTemplates:
+    - metadata:
+        name: home-assistant
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        volumeMode: Filesystem
+        volumeName: pv-home-assistant-data-nfs
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: nfs-retain

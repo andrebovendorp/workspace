@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: home-assistant
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - service.yaml
+  - statefulset.yaml
+  - pvc-truenas.yaml
+  - ciliumnetworkpolicy.yaml
+  - http-route.yaml
+  - referencegrant.yaml
+
+labels:
+  - pairs:
+      app: home-assistant
+      component: home-assistant-app
+    includeSelectors: false
+    includeTemplates: false
+
+configMapGenerator:
+  - name: hass-configuration
+    files:
+      - config/configuration.yaml
+  - name: init-script
+    files:
+      - config/init.sh
+
+images:
+  - name: ghcr.io/home-assistant/home-assistant
+    newTag: "2026.12.3"
